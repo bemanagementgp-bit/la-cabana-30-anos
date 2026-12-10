@@ -150,6 +150,31 @@ body{background:var(--bg);color:var(--fg);transition:background .3s,color .3s;fo
 footer{text-align:center;padding:30px 22px 54px}
 footer .sign{font-size:44px}
 
+/* ilustraciones animadas: sándwich y DJ */
+.show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.tile{background:#efe9dc;border-radius:6px;padding:10px 8px 10px;text-align:center;border:1px solid rgba(28,28,26,.08)}
+.tile svg{display:block;width:100%;height:auto;overflow:visible}
+.tile b{display:block;font-weight:800;font-size:12px;letter-spacing:.14em;margin-top:6px}
+.tile span{display:block;font:700 18px/1 "Caveat",cursive;color:var(--sage-d)}
+.anim *{transform-box:fill-box;transform-origin:center}
+.sw-body{animation:sw 2.6s ease-in-out infinite}
+.sw-top{animation:lid 2.6s ease-in-out infinite}
+.steam path{fill:none;stroke:#b9b2a4;stroke-width:3;stroke-linecap:round;opacity:0;animation:steam 2.4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.8s}.steam path:nth-child(3){animation-delay:1.6s}
+@keyframes sw{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes lid{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-3deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-18px)}}
+.vinyl{animation:spin33 1.8s linear infinite}
+@keyframes spin33{to{transform:rotate(360deg)}}
+.arm{transform-origin:100% 0;animation:arm 3.6s ease-in-out infinite}
+@keyframes arm{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+.eq rect{transform-origin:50% 100%;animation:eq .9s ease-in-out infinite}
+.eq rect:nth-child(2){animation-delay:.15s}.eq rect:nth-child(3){animation-delay:.3s}.eq rect:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.note{fill:var(--sage-d);opacity:0;animation:note 3s ease-out infinite}
+.note.n2{animation-delay:1s}.note.n3{animation-delay:2s}
+@keyframes note{0%{opacity:0;transform:translate(0,6px)}25%{opacity:1}100%{opacity:0;transform:translate(10px,-26px) rotate(15deg)}}
+
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
@@ -203,6 +228,48 @@ footer .sign{font-size:44px}
         <div class="c-sub">30 AÑOS</div>
 
         <div class="sec">Para los de siempre</div>
+
+        <div class="show" aria-hidden="true">
+          <div class="tile">
+            <svg class="anim" viewBox="0 0 160 120">
+              <g class="steam"><path d="M58 30c-5-6 5-10 0-16"/><path d="M80 26c-5-6 5-10 0-16"/><path d="M102 30c-5-6 5-10 0-16"/></g>
+              <ellipse cx="80" cy="106" rx="62" ry="9" fill="#d8d0c0"/>
+              <g class="sw-body">
+                <path d="M30 86h100a6 6 0 0 1-6 12H36a6 6 0 0 1-6-12z" fill="#c78a48"/>
+                <path d="M28 80c6-4 10 4 16 0s10 4 16 0 10 4 16 0 10 4 16 0 10 4 16 0 10 4 16 0 6 2 6 2v6H28z" fill="#7fa36b"/>
+                <path d="M30 70c8-5 16 3 25-1s16 4 25 0 16-4 25 0 16 4 25 0v12c-8 4-16-3-25 1s-16-4-25 0-16 4-25 0-16-4-25 0z" fill="#8a4630"/>
+                <path d="M32 72c10-2 18 2 26 0M70 73c10-2 18 2 26 0M104 72c8-2 14 1 22 0" stroke="#b2664a" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M34 64h92l-4 8H38z" fill="#c8553d"/>
+              </g>
+              <g class="sw-top">
+                <path d="M28 64c0-22 22-32 52-32s52 10 52 32z" fill="#d99a55"/>
+                <path d="M40 54c6-12 22-17 40-17" stroke="#efc184" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <g fill="#f7ecd6"><ellipse cx="62" cy="46" rx="3" ry="1.6"/><ellipse cx="82" cy="42" rx="3" ry="1.6"/><ellipse cx="100" cy="48" rx="3" ry="1.6"/><ellipse cx="74" cy="54" rx="3" ry="1.6"/><ellipse cx="112" cy="56" rx="3" ry="1.6"/><ellipse cx="50" cy="56" rx="3" ry="1.6"/></g>
+              </g>
+            </svg>
+            <b>BONDIOLA</b><span>recién hecha</span>
+          </div>
+          <div class="tile">
+            <svg class="anim" viewBox="0 0 160 120">
+              <path class="note" d="M126 30v-16l10-3v14a4 4 0 1 1-2-3.4V15l-6 2v12a4 4 0 1 1-2-3.4z"/>
+              <path class="note n2" d="M110 26v-14l8-2v12a3.5 3.5 0 1 1-2-3V14l-4 1v11a3.5 3.5 0 1 1-2-3z"/>
+              <path class="note n3" d="M138 40v-14l8-2v12a3.5 3.5 0 1 1-2-3V28l-4 1v11a3.5 3.5 0 1 1-2-3z"/>
+              <rect x="10" y="34" width="140" height="78" rx="10" fill="#1c1c1a"/>
+              <rect x="14" y="38" width="132" height="70" rx="7" fill="#2a2a27"/>
+              <g class="vinyl">
+                <circle cx="62" cy="73" r="30" fill="#0e0e0d"/>
+                <circle cx="62" cy="73" r="24" fill="none" stroke="#2c2c29" stroke-width="1.5"/>
+                <circle cx="62" cy="73" r="18" fill="none" stroke="#2c2c29" stroke-width="1.5"/>
+                <circle cx="62" cy="73" r="10" fill="#b8ccbf"/>
+                <path d="M62 64v5" stroke="#1c1c1a" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="62" cy="73" r="2" fill="#1c1c1a"/>
+              </g>
+              <g class="arm"><path d="M128 46l-26 38" stroke="#cfc8b8" stroke-width="3.5" stroke-linecap="round"/><rect x="96" y="82" width="10" height="7" rx="2" fill="#e2a93b"/><circle cx="128" cy="46" r="6" fill="#8f8f8c"/></g>
+              <g class="eq" fill="#b8ccbf"><rect x="112" y="88" width="5" height="14" rx="1"/><rect x="120" y="88" width="5" height="14" rx="1"/><rect x="128" y="88" width="5" height="14" rx="1"/><rect x="136" y="88" width="5" height="14" rx="1"/></g>
+            </svg>
+            <b>DJ EN VIVO</b><span>de 11 a 15 hs</span>
+          </div>
+        </div>
 
         <div class="item">
           <span class="ic g1"><svg viewBox="0 0 48 48"><path d="M6 20c0-8 8-12 18-12s18 4 18 12z"/><path d="M5 26h38"/><path d="M7 31c4 2 6-2 9 0s5 2 8 0 5-2 8 0 6 2 9 0"/><path d="M8 36h32a3 3 0 0 1-3 4H11a3 3 0 0 1-3-4z"/></svg></span>
