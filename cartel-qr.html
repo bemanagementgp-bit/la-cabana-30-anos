@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartel QR · La Cabaña 30 años</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,900&family=Montserrat:wght@600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Cartel para imprimir en A4 (Ctrl+P → Guardar como PDF o imprimir). */
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d9d4ca}
+body{font-family:"Montserrat",sans-serif;color:#1c1c1a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:210mm;height:297mm;margin:10mm auto;background:#f3efe7;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;text-align:center;padding:18mm 16mm 14mm;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.sheet::before{content:"";position:absolute;inset:7mm;border:1.2mm solid #1c1c1a;pointer-events:none}
+.sheet::after{content:"";position:absolute;inset:9.5mm;border:.4mm solid #1c1c1a;pointer-events:none}
+.logo{font:900 italic 25mm/1 "Fraunces",Georgia,serif;letter-spacing:-.02em}
+.thirty{margin-top:4mm;display:flex;align-items:center;gap:5mm}
+.thirty b{font:900 italic 44mm/.8 "Fraunces",Georgia,serif;letter-spacing:-.04em;text-shadow:1.6mm 2mm 0 #b8ccbf}
+.thirty span{background:#1c1c1a;color:#f3efe7;font-weight:800;font-size:11mm;letter-spacing:.4em;padding:2.5mm 2mm 2.5mm 4.5mm}
+.since{margin-top:4mm;font-weight:800;font-size:4.2mm;letter-spacing:.4em;color:#6d6a64}
+.qr{margin-top:9mm;background:#fff;padding:5mm;border-radius:3mm;box-shadow:0 0 0 .8mm #1c1c1a}
+.qr img{display:block;width:88mm;height:88mm}
+.cta{margin-top:7mm;font:700 13mm/1 "Caveat",cursive;color:#2e4a40}
+.sub{margin-top:2mm;font-weight:600;font-size:4.6mm}
+.perks{margin-top:auto;display:flex;gap:4mm;justify-content:center;flex-wrap:wrap}
+.perks div{border:.5mm solid #1c1c1a;padding:2mm 4mm;font-weight:800;font-size:4mm;letter-spacing:.08em}
+.when{margin-top:4mm;font-weight:800;font-size:5.5mm;letter-spacing:.14em}
+.tip{max-width:210mm;margin:0 auto 10mm;text-align:center;font:600 14px/1.4 "Montserrat",sans-serif;color:#444}
+@media print{html,body{background:#f3efe7}.sheet{margin:0;box-shadow:none}.tip{display:none}}
+</style>
+</head>
+<body>
+<p class="tip">Para imprimir: Ctrl+P → tamaño A4, márgenes "Ninguno" y "Gráficos de fondo" activado.</p>
+<div class="sheet">
+  <div class="logo">la cabaña</div>
+  <div class="thirty"><b>30</b><span>AÑOS</span></div>
+  <div class="since">1996 · 2026</div>
+  <div class="qr"><img src="qr-la-cabana.svg" alt="Código QR de la invitación"></div>
+  <div class="cta">¡Escaneá y mirá tu invitación!</div>
+  <div class="sub">Apuntá la cámara del celular al código</div>
+  <div class="perks"><div>SÁNDWICH DE BONDIOLA</div><div>30% OFF</div><div>DJ EN VIVO</div></div>
+  <div class="when">VIERNES 11/12 · 11 A 15 HS</div>
+</div>
+</body>
+</html>
